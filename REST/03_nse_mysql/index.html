@@ -1,0 +1,21 @@
+<?php
+// Call your REST API (which returns JSON)
+$response = file_get_contents("http://localhost/pt/REST/03_nse_mysql/api.php");
+
+// Decode JSON into array
+$data = json_decode($response, true);
+?>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Share Trading Dashboard</title>
+</head>
+<body>
+    <h2>Live Market Rates</h2>
+    <ul>
+        <li><strong>NSE Index:</strong> <?php echo $data['NSE']; ?></li>
+        <li><strong>BSE Index:</strong> <?php echo $data['BSE']; ?></li>
+        <li><strong>GOLD Rate:</strong> <?php echo $data['GOLD']; ?> per 10g</li>
+    </ul>
+</body>
+</html>
