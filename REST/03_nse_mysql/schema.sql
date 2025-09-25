@@ -1,0 +1,12 @@
+CREATE DATABASE IF NOT EXISTS stock_data;
+USE stock_data;
+CREATE TABLE IF NOT EXISTS market_rates (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50) UNIQUE,
+    value DECIMAL(10,2) NOT NULL
+);
+INSERT INTO market_rates (name, value) VALUES
+('NSE', 19825.60),
+('BSE', 74200.20),
+('GOLD', 59650.00)
+ON DUPLICATE KEY UPDATE value=VALUES(value);
